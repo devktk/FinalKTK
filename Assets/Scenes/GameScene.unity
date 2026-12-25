@@ -364,12 +364,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileSpawner
   projectilePrefab: {fileID: 9078879346171010903, guid: 434524ac1b448fb4ab3d011b2e0a5274, type: 3}
-  projectileSpawnTime: 2
   minHeight: -2.5
   maxHeight: 0.5
   anim: {fileID: 4497366996536519691, guid: 434524ac1b448fb4ab3d011b2e0a5274, type: 3}
   enemy: {fileID: 319248746}
   player: {fileID: 1880570030}
+  projectileSpawnTime: 0
 --- !u!4 &203829180
 Transform:
   m_ObjectHideFlags: 0
@@ -841,7 +841,7 @@ MonoBehaviour:
   hpBar: {fileID: 1941575557}
   hpText: {fileID: 266817713}
   attackTime: 2
-  playerController: {fileID: 0}
+  playerController: {fileID: 1880570030}
   spawner: {fileID: 203829179}
   isAlive: 1
   manager: {fileID: 1289340193}

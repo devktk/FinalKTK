@@ -63,6 +63,7 @@ public class PlayerController : MonoBehaviour
         {
             isAlive = false;
             anim.SetTrigger("Death");
+            manager.gameMusic.SetActive(false);
         }
         else
         {
@@ -152,7 +153,6 @@ public class PlayerController : MonoBehaviour
     public void FreezeTime()
     {
         Time.timeScale = 0f;
-        manager.gameMusic.SetActive(false);
     }
 
    

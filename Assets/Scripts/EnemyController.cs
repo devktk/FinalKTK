@@ -1,5 +1,6 @@
 using System.Collections;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -17,13 +18,14 @@ public class EnemyController : MonoBehaviour
     public bool isAlive = true;
     public UIManager manager;
     public GameObject particlePrefab;
+    public Coroutine attackRoutine;
 
     private void Start()
     {
         health = maxhealth;
         hpText.text = health.ToString();
         
-        StartCoroutine(AttackAnim());
+        attackRoutine = StartCoroutine(AttackAnim());
     }
     public void Hurt()
     {
@@ -33,8 +35,10 @@ public class EnemyController : MonoBehaviour
         hpText.text = health.ToString();
         if (health <= 0)
         {
+            StopCoroutine(attackRoutine);
             anim.Play("Death");
             isAlive = false;
+            manager.gameMusic.SetActive(false);
         }
         else
         {
@@ -55,11 +59,15 @@ public class EnemyController : MonoBehaviour
             Hurt();
         }
     }
-
-    private IEnumerator AttackAnim()
+    public IEnumerator AttackAnim()
     {
+        while (playerController.isAlive && isAlive)
+        {
+            float coolDown = Random.Range(0.5f, 1.5f);
+            yield return new WaitForSeconds(coolDown);
+    
         anim.Play("Attack");
-        yield return new WaitForSeconds(attackTime);
+        }
     }
 
     public void Spawn()
@@ -70,7 +78,6 @@ public class EnemyController : MonoBehaviour
     public void FreezeTime()
     {
         Time.timeScale = 0f;
-        manager.gameMusic.SetActive(false);
     }
 
 }
