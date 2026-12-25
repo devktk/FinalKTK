@@ -55,7 +55,7 @@ public class PlayerController : MonoBehaviour
 
     public void Hurt()
     {
-        playerHealth -= 10;
+        playerHealth -= 20;
         playerHealth = Mathf.Clamp(playerHealth, 0, playerMaxHealth);
         hpBar.fillAmount = playerHealth / playerMaxHealth;
         hpText.text = playerHealth.ToString();

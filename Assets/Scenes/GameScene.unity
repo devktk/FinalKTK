@@ -344,7 +344,7 @@ GameObject:
   m_Component:
   - component: {fileID: 203829180}
   - component: {fileID: 203829179}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: ProjectileSpawner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -379,8 +379,8 @@ Transform:
   m_GameObject: {fileID: 203829178}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.57131, y: -0.41145, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 6.78, y: -1.25, z: 0}
+  m_LocalScale: {x: 1.3818, y: 1.3818, z: 1.3818}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -845,6 +845,7 @@ MonoBehaviour:
   spawner: {fileID: 203829179}
   isAlive: 1
   manager: {fileID: 1289340193}
+  particlePrefab: {fileID: 4098206037269982202, guid: 59cfe46cb1551fc44b372301bc7f93a2, type: 3}
 --- !u!1 &382972471
 GameObject:
   m_ObjectHideFlags: 0

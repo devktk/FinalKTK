@@ -16,6 +16,7 @@ public class EnemyController : MonoBehaviour
     public ProjectileSpawner spawner;
     public bool isAlive = true;
     public UIManager manager;
+    public GameObject particlePrefab;
 
     private void Start()
     {
@@ -39,6 +40,8 @@ public class EnemyController : MonoBehaviour
         {
             anim.Play("Hurt");
         }
+        GameObject vfx = Instantiate(particlePrefab, new Vector3(7f, -1.15f, 0), Quaternion.identity);
+        Destroy(vfx, 1f);
     }
 
     public void ReturnToIdle()
